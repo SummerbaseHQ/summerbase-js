@@ -1,6 +1,7 @@
 name: Publish
 
-# Pushing a tag such as summerbase@0.1.1 publishes that version of packages/summerbase to npm.
+# Pushing a tag such as summerbase@0.1.1 stages that version of packages/summerbase on npm.
+# It goes live only after a maintainer approves it with 2FA on npmjs.com.
 on:
   push:
     tags:
@@ -14,11 +15,14 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
+          package-manager-cache: false
       - name: Check the tag matches the package version
         run: |
           version=$(node -p "require('./packages/summerbase/package.json').version")
@@ -26,7 +30,8 @@ jobs:
             echo "Tag $GITHUB_REF_NAME doesn't match packages/summerbase/package.json version $version."
             exit 1
           fi
+      - run: npm install --global npm@11.21.3 # staged publishing needs npm 11.15 or later
       - run: npm ci
       - run: npm run check
       - run: npm test
-      - run: npm publish --workspace summerbase
+      - run: npm stage publish --workspace summerbase

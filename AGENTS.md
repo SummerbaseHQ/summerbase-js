@@ -53,12 +53,21 @@ Every change reaches `main` through a pull request that Sebastian reviews and me
 
 ## Releases
 
-Sebastian releases. An agent never publishes to npm and never pushes a tag.
+Sebastian releases, by hand from his own machine. An agent never bumps a package's version, publishes to npm, or pushes a tag.
 
-- A release starts with a pull request that bumps `version` in `packages/summerbase/package.json`.
-- After it merges, Sebastian tags the merge commit `summerbase@<version>`, such as `summerbase@0.1.1`, and pushes the tag.
-- The tag runs `.github/workflows/publish.yml`. It checks that the tag matches the version, runs check and tests, then publishes to npm with provenance through npm trusted publishing, without a token. `prepack` builds `dist` first, so a publish always ships a fresh build.
-- npm's trusted publisher names that workflow file, so don't rename it.
+A release is a commit and a tag pushed straight to `main`:
+
+```sh
+git switch main && git pull
+npm version 0.1.1 --workspace summerbase
+git commit --all --message "Release summerbase 0.1.1"
+git tag summerbase@0.1.1
+git push --atomic origin main summerbase@0.1.1
+```
+
+The tag runs `.github/workflows/publish.yml`. It checks that the tag matches the version, runs check and tests, and stages the version on npm through trusted publishing, without a token. `prepack` builds `dist` first. The version goes live only when Sebastian approves it with 2FA on npmjs.com.
+
+npm's trusted publisher names that workflow file, so don't rename it.
 
 ## Style
 
