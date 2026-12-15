@@ -36,9 +36,21 @@ In `packages/summerbase`:
 
 - `npm run test:e2e`: the end-to-end test in `e2e`, through the SDK against a real API. It needs `SUMMERBASE_E2E_API_KEY` (a test project's key) and fails without it; `SUMMERBASE_E2E_BASE_URL` sets the server. It never runs in `npm test` or CI.
 
-CI (`.github/workflows/ci.yml`) runs check, build and test on every push.
+CI (`.github/workflows/ci.yml`) runs check, build and test on every push, in one job named `check`.
 
 **An agent runs `npm run test:e2e` only against a local Summerbase server, never against api.summerbase.com or any other deployed environment.** This applies to every agent. Developers may run it on their own machine against a test project.
+
+## Git workflow
+
+Every change reaches `main` through a pull request that Sebastian reviews and merges.
+
+- Each thread works on a branch of its own. If a thread starts on `main`, create `amp/<short-description>` before its first commit. Never push to `main`, and never merge a pull request: Sebastian merges.
+- At the end of every turn that changed files, commit and push the branch without being asked. If the branch has no pull request yet, open one, ready for review rather than as a draft. Later turns push to the same branch.
+- When `main` has moved in a way that conflicts with the branch, rebase onto `origin/main` and push with `--force-with-lease`.
+- Keep each commit to one logical change.
+- Pull requests land as one squashed commit, whose message is the pull request's title and description. Write them for someone reading `main`'s history: what changed and why, then what the reviewer should look at. When a later turn changes what the pull request does, update the description to match. End the description with `Amp-Thread-ID: <the thread's URL>`.
+- Comments and reviews on the pull request reach the thread. Do what they ask, push, and reply in the thread, not on GitHub.
+- The CI job `check` must pass before a pull request can merge, so don't rename it.
 
 ## Style
 
