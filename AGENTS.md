@@ -41,26 +41,36 @@ CI (`.github/workflows/ci.yml`) runs check, build and test on every push, in one
 
 ## Git workflow
 
-Every change reaches `main` through a pull request that Sebastian reviews and merges.
+Every change reaches `main` through a pull request that a platform lead reviews and merges. The platform leads are Sebastian and Esben (`@SummerbaseHQ/platform-leads`).
 
-- Each thread works on a branch of its own. If a thread starts on `main`, create `amp/<short-description>` before its first commit. Never push to `main`, and never merge a pull request: Sebastian merges.
+- Each thread works on a branch of its own. If a thread starts on `main`, create `amp/<short-description>` before its first commit. Never push to `main`, and never merge a pull request: a platform lead merges.
 - At the end of every turn that changed files, commit and push the branch without being asked. If the branch has no pull request yet, open one, ready for review rather than as a draft. Later turns push to the same branch.
 - When `main` has moved in a way that conflicts with the branch, rebase onto `origin/main` and push with `--force-with-lease`.
 - Keep each commit to one logical change.
+- A pull request that changes what a package's users get, such as its code, types or README, adds a changeset (see Releases). One that changes only tests, CI or repository files adds none.
 - Pull requests land as one squashed commit, whose message is the pull request's title and description. Write them for someone reading `main`'s history: what changed and why, then what the reviewer should look at. When a later turn changes what the pull request does, update the description to match. End the description with `Amp-Thread-ID: <the thread's URL>`.
 - Comments and reviews on the pull request reach the thread. Do what they ask, push, and reply in the thread, not on GitHub.
 - The CI job `check` must pass before a pull request can merge, so don't rename it.
-- Only Sebastian creates, moves or deletes tags, and GitHub refuses tags pushed by anyone else, agents included. A tag releases the package, so an agent never tags a release. When a commit is ready to release, say so, and Sebastian tags it.
+- Only the platform leads and the release workflow create, move or delete tags, and GitHub refuses tags from anyone else, agents included. An agent never tags or releases. When a change is ready to release, say so, and a lead releases it.
 
 ## Releases
 
-Sebastian releases, by hand from his own machine. An agent never bumps a package's version for a release, publishes to npm, or pushes a tag.
+Releases use [Changesets](https://changesets.dev). An agent never bumps a package's version, edits a `CHANGELOG.md`, publishes to npm, or pushes a tag.
 
-From a clean checkout, `npm run release 0.1.1` runs `scripts/release.sh`. It pulls `main`, bumps `packages/summerbase` to that version, commits it as "Release summerbase 0.1.1", tags the commit `summerbase@0.1.1`, and pushes the commit and the tag together.
+- A changeset is a Markdown file in `.changeset/` that names each package the pull request changes, its bump, and a summary for the changelog. Write it by hand, as `npx changeset` asks questions interactively:
 
-The tag runs `.github/workflows/publish.yml`. It checks that the tag matches the version, runs check and tests, and stages the version on npm through trusted publishing, without a token. `prepack` builds `dist` first. The version goes live only when Sebastian approves it with 2FA on npmjs.com.
+  ```md
+  ---
+  "summerbase": patch
+  ---
 
-npm's trusted publisher names that workflow file, so don't rename it.
+  `track` no longer drops events whose cost is a negative number.
+  ```
+
+  Write the summary for the package's users: what they get or must change, not how the code changed. While a package is 0.x, use `minor` for a change that may break callers and `patch` for everything else.
+- On every push to `main`, `.github/workflows/release.yml` collects the pending changesets into one "Release packages" pull request, which bumps the versions and writes each package's `CHANGELOG.md`.
+- When a platform lead merges that pull request, the same workflow stages each new version on npm through trusted publishing, without a token, tags it (such as `summerbase@0.1.1`) and creates a GitHub release. `prepack` builds `dist` first. A version goes live only when a platform lead approves it with 2FA on npmjs.com.
+- npm's trusted publisher names `release.yml` and its `release` environment, so don't rename either.
 
 ## Style
 
