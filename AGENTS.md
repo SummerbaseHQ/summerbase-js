@@ -50,20 +50,13 @@ Every change reaches `main` through a pull request that Sebastian reviews and me
 - Pull requests land as one squashed commit, whose message is the pull request's title and description. Write them for someone reading `main`'s history: what changed and why, then what the reviewer should look at. When a later turn changes what the pull request does, update the description to match. End the description with `Amp-Thread-ID: <the thread's URL>`.
 - Comments and reviews on the pull request reach the thread. Do what they ask, push, and reply in the thread, not on GitHub.
 - The CI job `check` must pass before a pull request can merge, so don't rename it.
+- Only Sebastian creates, moves or deletes tags, and GitHub refuses tags pushed by anyone else, agents included. A tag releases the package, so an agent never tags a release. When a commit is ready to release, say so, and Sebastian tags it.
 
 ## Releases
 
-Sebastian releases, by hand from his own machine. An agent never bumps a package's version, publishes to npm, or pushes a tag.
+Sebastian releases, by hand from his own machine. An agent never bumps a package's version for a release, publishes to npm, or pushes a tag.
 
-A release is a commit and a tag pushed straight to `main`:
-
-```sh
-git switch main && git pull
-npm version 0.1.1 --workspace summerbase
-git commit --all --message "Release summerbase 0.1.1"
-git tag summerbase@0.1.1
-git push --atomic origin main summerbase@0.1.1
-```
+From a clean checkout, `npm run release 0.1.1` runs `scripts/release.sh`. It pulls `main`, bumps `packages/summerbase` to that version, commits it as "Release summerbase 0.1.1", tags the commit `summerbase@0.1.1`, and pushes the commit and the tag together.
 
 The tag runs `.github/workflows/publish.yml`. It checks that the tag matches the version, runs check and tests, and stages the version on npm through trusted publishing, without a token. `prepack` builds `dist` first. The version goes live only when Sebastian approves it with 2FA on npmjs.com.
 

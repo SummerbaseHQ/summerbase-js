@@ -8,7 +8,8 @@
     "build": "npm run build --workspaces",
     "check": "biome check . && npm run typecheck --workspaces",
     "format": "biome check --write .",
-    "test": "npm test --workspaces"
+    "test": "npm test --workspaces",
+    "release": "sh scripts/release.sh"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",
