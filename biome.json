@@ -1,0 +1,13 @@
+{
+  "files": {
+    "includes": ["**", "!**/dist", "!.amp"]
+  },
+  "formatter": {
+    "indentStyle": "space"
+  },
+  "javascript": {
+    "formatter": {
+      "semicolons": "asNeeded"
+    }
+  }
+}

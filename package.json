@@ -1,0 +1,19 @@
+{
+  "name": "summerbase-js",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "check": "biome check . && npm run typecheck --workspaces",
+    "format": "biome check --write .",
+    "test": "npm test --workspaces"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "tsdown": "^0.23.10",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
