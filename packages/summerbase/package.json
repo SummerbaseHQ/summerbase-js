@@ -37,6 +37,10 @@
     "build": "tsdown",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --exclude 'e2e/**'",
-    "test:e2e": "vitest run e2e"
+    "test:e2e": "vitest run e2e",
+    "prepack": "tsdown"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

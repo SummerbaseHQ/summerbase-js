@@ -20,7 +20,6 @@ The customer guide for sending costs, which covers this package, is [Sending cos
 - `track` never throws and never blocks. Delivery failures are logged with `console.warn` and dropped.
 - The packages are for every customer. Code, READMEs, tests and examples never mention a particular customer; use generic names such as `acme`.
 - They are 0.x while the API is a preview, so a minor version may break.
-- Publishing to npm is not set up yet. Don't add a publish workflow.
 - Use npm, not pnpm or yarn. Commit `package-lock.json`.
 
 ## Commands
@@ -51,6 +50,15 @@ Every change reaches `main` through a pull request that Sebastian reviews and me
 - Pull requests land as one squashed commit, whose message is the pull request's title and description. Write them for someone reading `main`'s history: what changed and why, then what the reviewer should look at. When a later turn changes what the pull request does, update the description to match. End the description with `Amp-Thread-ID: <the thread's URL>`.
 - Comments and reviews on the pull request reach the thread. Do what they ask, push, and reply in the thread, not on GitHub.
 - The CI job `check` must pass before a pull request can merge, so don't rename it.
+
+## Releases
+
+Sebastian releases. An agent never publishes to npm and never pushes a tag.
+
+- A release starts with a pull request that bumps `version` in `packages/summerbase/package.json`.
+- After it merges, Sebastian tags the merge commit `summerbase@<version>`, such as `summerbase@0.1.1`, and pushes the tag.
+- The tag runs `.github/workflows/publish.yml`. It checks that the tag matches the version, runs check and tests, then publishes to npm with provenance through npm trusted publishing, without a token. `prepack` builds `dist` first, so a publish always ships a fresh build.
+- npm's trusted publisher names that workflow file, so don't rename it.
 
 ## Style
 

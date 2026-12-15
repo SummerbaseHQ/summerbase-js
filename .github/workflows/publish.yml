@@ -1,0 +1,32 @@
+name: Publish
+
+# Pushing a tag such as summerbase@0.1.1 publishes that version of packages/summerbase to npm.
+on:
+  push:
+    tags:
+      - "summerbase@*"
+
+permissions:
+  contents: read
+  id-token: write # npm trusted publishing (OIDC), with provenance
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Check the tag matches the package version
+        run: |
+          version=$(node -p "require('./packages/summerbase/package.json').version")
+          if [ "$GITHUB_REF_NAME" != "summerbase@$version" ]; then
+            echo "Tag $GITHUB_REF_NAME doesn't match packages/summerbase/package.json version $version."
+            exit 1
+          fi
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm publish --workspace summerbase
