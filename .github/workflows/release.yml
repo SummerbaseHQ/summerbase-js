@@ -2,7 +2,7 @@ name: Release
 
 # On every push to main, Changesets either opens or updates the "Release packages" pull request,
 # or, once that pull request is merged, stages the new versions on npm. A staged version goes
-# live only after a platform lead approves it with 2FA on npmjs.com.
+# live only after Sebastian approves it with 2FA on npmjs.com.
 on:
   push:
     branches:
