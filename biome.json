@@ -1,6 +1,6 @@
 {
   "files": {
-    "includes": ["**", "!**/dist", "!.amp"]
+    "includes": ["**", "!**/dist", "!.amp", "!.changeset"]
   },
   "formatter": {
     "indentStyle": "space"

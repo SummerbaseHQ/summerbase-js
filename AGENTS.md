@@ -57,7 +57,7 @@ Every change reaches `main` through a pull request that Sebastian (`@sebastianse
 
 Releases use [Changesets](https://changesets.dev). An agent never bumps a package's version, edits a `CHANGELOG.md`, publishes to npm, or pushes a tag.
 
-- A changeset is a Markdown file in `.changeset/` that names each package the pull request changes, its bump, and a summary for the changelog. Write it by hand, as `npx changeset` asks questions interactively:
+- A changeset is a Markdown file in `.changeset/` that names each package the pull request changes, its bump, and a summary for the changelog. Write it by hand, as `npx changeset` asks questions interactively. Biome skips `.changeset/`, because its Markdown formatter would break the frontmatter:
 
   ```md
   ---
