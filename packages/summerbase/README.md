@@ -81,6 +81,8 @@ Field names match the API.
 | `idempotency_key` | no       | 1 to 255 characters. A resend with the same key within 7 days is skipped. Defaults to a random key.                  |
 | `properties`      | no       | Up to 50 values: strings, numbers, booleans or `null`.                                                               |
 
+Send `cost` as a string when you can, such as the decimal string a provider or router reports. A JavaScript number can't hold every decimal exactly, so a tiny cost may lose precision on the way.
+
 `track` stamps each event with the time it is called, so the event keeps that time however late it is sent, retries included. It takes no time of its own.
 
 ## Delivery
