@@ -1,6 +1,6 @@
 {
   "name": "summerbase",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The Summerbase SDK for Node.js and other server runtimes",
   "license": "MIT",
   "repository": {
